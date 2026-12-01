@@ -1,10 +1,13 @@
+-- Vista "lecturas": lee el archivo del SMN directamente (ancho fijo) y lo deja como tabla.
+-- El path del archivo lo define Python con: SET VARIABLE archivo = '...'
+-- Se quitan los espacios iniciales de cada linea (segun la version del archivo pueden
+-- variar) y se descartan encabezados y lineas vacias: solo quedan las que empiezan con un digito.
 CREATE OR REPLACE VIEW lecturas AS
 WITH crudo AS (
-    SELECT linea
+    SELECT ltrim(linea) AS linea -- quita los espacios iniciales de cada linea
     FROM read_csv(
         getvariable('archivo'),
         header   = false,
-        skip     = 3, -- salta las tres primeras lineas que son el encabezado del archivo
         columns  = {'linea': 'VARCHAR'},
         delim    = '\x01',
         quote    = '',
@@ -12,10 +15,10 @@ WITH crudo AS (
     )
 )
 SELECT
-    CAST(strptime(substr(linea, 2, 8), '%d%m%Y') AS DATE)       AS fecha, -- En la linea tanto, desde el caracter 2 cuenta 8 caracteres, y extrae de ahi la fechaE
-    TRY_CAST(NULLIF(trim(substr(linea, 11, 6)), '') AS DOUBLE)  AS tmax, -- En la linea tanto, desde el caracter 11 cuenta 6 caracteres, y extrae de ahi la temperatura maxima
-    TRY_CAST(NULLIF(trim(substr(linea, 17, 6)), '') AS DOUBLE)  AS tmin, -- En la linea tanto, desde el caracter 17 cuenta 6 caracteres, y extrae de ahi la temperatura minima
-    trim(substr(linea, 23))                                     AS estacion -- saca los espacios en blanco de la estacion y extrae desde el caracter 23 hasta el final de la linea
+    CAST(strptime(substr(linea, 1, 8), '%d%m%Y') AS DATE)       AS fecha, -- En la linea tanto, desde el caracter 1 cuenta 8 caracteres, y extrae de ahi la fechaE
+    TRY_CAST(NULLIF(trim(substr(linea, 9, 6)), '') AS DOUBLE)   AS tmax, -- En la linea tanto, desde el caracter 9 cuenta 6 caracteres, y extrae de ahi la temperatura maxima
+    TRY_CAST(NULLIF(trim(substr(linea, 15, 6)), '') AS DOUBLE)  AS tmin, -- En la linea tanto, desde el caracter 15 cuenta 6 caracteres, y extrae de ahi la temperatura minima
+    trim(substr(linea, 21))                                     AS estacion -- En la linea tanto, desde el caracter 21 hasta el final de la linea, y extrae de ahi el nombre de la estacion
 FROM crudo
-WHERE length(trim(linea)) > 0;
+WHERE regexp_matches(linea, '^[0-9]'); -- descarta lo que no sea dato
 
