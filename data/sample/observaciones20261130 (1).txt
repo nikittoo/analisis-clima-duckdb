@@ -1,0 +1,120 @@
+
+ FECHA    TMAX  TMIN  NOMBRE                                                                         
+ -------- ----- ----- ----------------------------------------                                       
+ 30112026  32.5  23.3 AEROPARQUE AERO                                                                
+ 30112026  33.5  14.3 AZUL AERO                                                                      
+ 30112026  30.7  19.2 BAHIA BLANCA AERO                                                              
+ 30112026  28.0   6.4 BARILOCHE AERO                                                                 
+ 30112026   3.6  -3.2 BASE BELGRANO II                                                               
+ 30112026   2.4   1.0 BASE CARLINI (EX JUBANY)                                                       
+ 30112026   9.4   0.8 BASE ESPERANZA                                                                 
+ 30112026   2.5  -3.2 BASE MARAMBIO                                                                  
+ 30112026   3.6  -0.5 BASE ORCADAS                                                                   
+ 30112026   5.0  -1.4 BASE SAN MARTIN                                                                
+ 30112026  32.7       BENITO JUAREZ AERO                                                             
+ 30112026  29.5  21.6 BERNARDO DE IRIGOYEN AERO                                                      
+ 30112026  34.3  16.5 BOLIVAR AERO                                                                   
+ 30112026  34.6  23.8 BUENOS AIRES OBSERVATORIO                                                      
+ 30112026        16.6 CAMPO DE MAYO AERO                                                             
+ 30112026  37.0  25.9 CATAMARCA AERO                                                                 
+ 30112026  34.5  17.5 CERES AERO                                                                     
+ 30112026  36.8  22.0 CHAMICAL AERO                                                                  
+ 30112026  30.5   5.3 CHAPELCO AERO                                                                  
+ 30112026  35.0  22.2 CHEPES                                                                         
+ 30112026  35.6       CHILECITO AERO                                                                 
+ 30112026  21.6   9.9 COMODORO RIVADAVIA AERO                                                        
+ 30112026  35.8  20.5 CONCORDIA AERO                                                                 
+ 30112026  32.2  17.3 CORDOBA AERO                                                                   
+ 30112026  34.2  22.9 CORDOBA OBSERVATORIO                                                           
+ 30112026  33.7  15.6 CORONEL SUAREZ AERO                                                            
+ 30112026  34.1  21.7 CORRIENTES AERO                                                                
+ 30112026  33.6  19.6 DOLORES AERO                                                                   
+ 30112026  30.0   6.8 EL BOLSON AERO                                                                 
+ 30112026  16.9   6.4 EL CALAFATE AERO                                                               
+ 30112026  34.5  16.3 EL PALOMAR AERO                                                                
+ 30112026        18.3 ESCUELA DE AVIACION MILITAR AERO                                               
+ 30112026  26.8   6.4 ESQUEL AERO                                                                    
+ 30112026  34.0  21.0 EZEIZA AERO                                                                    
+ 30112026        22.8 FORMOSA AERO                                                                   
+ 30112026  35.7  19.4 GENERAL PICO AERO                                                              
+ 30112026  21.0   7.0 GOBERNADOR GREGORES AERO                                                       
+ 30112026  35.6  19.9 GUALEGUAYCHU AERO                                                              
+ 30112026  31.8  21.3 IGUAZU AERO                                                                    
+ 30112026  34.8  23.0 ITUZAINGO                                                                      
+ 30112026  33.5  16.6 JACHAL                                                                         
+ 30112026  33.8  20.2 JUJUY AERO                                                                     
+ 30112026  30.9  18.5 JUJUY U N                                                                      
+ 30112026  33.8  17.0 JUNIN AERO                                                                     
+ 30112026  33.1  20.2 LA PLATA AERO                                                                  
+ 30112026  22.8   8.0 LA QUIACA OBSERVATORIO                                                         
+ 30112026  38.8  24.7 LA RIOJA AERO                                                                  
+ 30112026  34.7  19.6 LABOULAYE AERO                                                                 
+ 30112026  34.0  15.5 LAS FLORES                                                                     
+ 30112026  33.9  22.3 LAS LOMITAS                                                                    
+ 30112026  26.7  14.8 MALARGUE AERO                                                                  
+ 30112026  28.7   7.0 MAQUINCHAO                                                                     
+ 30112026  31.0  16.2 MAR DEL PLATA AERO                                                             
+ 30112026        16.6 MARCOS JUAREZ AERO                                                             
+ 30112026             MARIANO MORENO AERO                                                            
+ 30112026  33.2  22.8 MENDOZA AERO                                                                   
+ 30112026  32.6  20.6 MENDOZA OBSERVATORIO                                                           
+ 30112026  35.4  22.0 MERCEDES AERO (CTES)                                                           
+ 30112026        20.5 MERLO AERO                                                                     
+ 30112026  33.0  20.0 METAN                                                                          
+ 30112026  35.2  21.4 MONTE CASEROS AERO                                                             
+ 30112026  35.9  22.3 MORON AERO                                                                     
+ 30112026  34.2  18.4 NEUQUEN AERO                                                                   
+ 30112026  35.2  17.4 NUEVE DE JULIO                                                                 
+ 30112026  35.0  22.0 OBERA                                                                          
+ 30112026  33.2  14.7 OLAVARRIA AERO                                                                 
+ 30112026  33.8  22.2 ORAN AERO                                                                      
+ 30112026  34.0  20.1 PARANA AERO                                                                    
+ 30112026  29.1   8.4 PASO DE INDIOS                                                                 
+ 30112026  34.5  22.5 PASO DE LOS LIBRES AERO                                                        
+ 30112026  34.5  18.7 PEHUAJO AERO                                                                   
+ 30112026  22.6   7.4 PERITO MORENO AERO                                                             
+ 30112026  33.4  19.5 PILAR OBSERVATORIO                                                             
+ 30112026  34.4  22.8 POSADAS AERO                                                                   
+ 30112026  34.9  20.0 PRESIDENCIA ROQUE SAENZ PEÑA AERO                                              
+ 30112026  17.0   8.4 PUERTO DESEADO AERO                                                            
+ 30112026  23.2  11.4 PUERTO MADRYN AERO                                                             
+ 30112026  31.0  21.1 PUNTA INDIO B.A.                                                               
+ 30112026  34.0  17.5 RAFAELA AERO                                                                   
+ 30112026  34.6  20.8 RECONQUISTA AERO                                                               
+ 30112026  34.8  20.4 RESISTENCIA AERO                                                               
+ 30112026  33.3  20.8 RIO CUARTO AERO                                                                
+ 30112026  19.2   8.0 RIO GALLEGOS AERO                                                              
+ 30112026  15.0   6.9 RIO GRANDE B.A.                                                                
+ 30112026  37.0  25.8 RIVADAVIA                                                                      
+ 30112026  34.3  16.8 ROSARIO AERO                                                                   
+ 30112026  30.8  18.5 SALTA AERO                                                                     
+ 30112026  21.0  16.8 SAN ANTONIO OESTE AERO                                                         
+ 30112026  34.7  18.7 SAN FERNANDO AERO                                                              
+ 30112026  34.0  22.9 SAN JUAN AERO                                                                  
+ 30112026  19.0   9.9 SAN JULIAN AERO                                                                
+ 30112026  32.5  19.2 SAN LUIS AERO                                                                  
+ 30112026  33.0  21.2 SAN MARTIN (MZA)                                                               
+ 30112026  29.7  17.1 SAN RAFAEL AERO                                                                
+ 30112026  21.0   9.0 SANTA CRUZ AERO                                                                
+ 30112026  34.5  18.8 SANTA ROSA AERO                                                                
+ 30112026  34.0  21.7 SANTA ROSA DE CONLARA AERO                                                     
+ 30112026  39.2  23.5 SANTIAGO DEL ESTERO AERO                                                       
+ 30112026  34.5  17.5 SAUCE VIEJO AERO                                                               
+ 30112026  34.5  18.3 SUNCHALES AERO                                                                 
+ 30112026  32.3  13.7 TANDIL AERO                                                                    
+ 30112026  33.3  21.3 TARTAGAL AERO                                                                  
+ 30112026  37.2  21.8 TERMAS DE RIO HONDO AERO                                                       
+ 30112026  35.6  21.0 TINOGASTA                                                                      
+ 30112026  24.0  12.8 TRELEW AERO                                                                    
+ 30112026  35.2  20.0 TRENQUE LAUQUEN                                                                
+ 30112026  32.6  16.4 TRES ARROYOS                                                                   
+ 30112026  36.7  21.8 TUCUMAN AERO                                                                   
+ 30112026  13.0   7.5 USHUAIA AERO                                                                   
+ 30112026  27.1  13.6 USPALLATA                                                                      
+ 30112026  32.9  15.5 VENADO TUERTO AERO                                                             
+ 30112026  33.5  20.2 VICTORICA                                                                      
+ 30112026        17.1 VIEDMA AERO                                                                    
+ 30112026  34.7  17.4 VILLA DE MARIA DEL RIO SECO                                                    
+ 30112026  33.4  19.6 VILLA DOLORES AERO                                                             
+ 30112026  30.6  17.3 VILLA GESELL AERO                                                              
+ 30112026  34.4  17.8 VILLA REYNOLDS AERO                                                            
