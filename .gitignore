@@ -1,0 +1,17 @@
+# Datos originales (se descargan aparte, no se suben al repo)
+#ignora el archivo de 43 mil filas
+data/raw/* 
+!data/raw/.gitkeep
+
+# Bases de datos de DuckDB: el proyecto usa el motor en memoria
+*.duckdb
+*.db
+*.wal
+#Ignora los archivos de BDD
+
+
+# Entorno virtual y caché de Python
+.venv/
+venv/
+__pycache__/
+*.pyc
