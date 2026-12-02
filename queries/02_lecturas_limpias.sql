@@ -15,13 +15,3 @@ QUALIFY ROW_NUMBER() OVER (                           -- una sola fila por estac
     tmin DESC NULLS LAST
 ) = 1;
 
---La ultima parte podria sustituirse por algo asi;
-/*  SELECT DISTINCT ON (fecha, estacion)
-    FROM tu_tabla
-    ORDER BY 
-    fecha, 
-    estacion, 
-    tmax DESC NULLS LAST, 
-    tmin DESC NULLS LAST; 
-*/
-

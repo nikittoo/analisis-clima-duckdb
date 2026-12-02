@@ -12,6 +12,3 @@ SELECT
     COUNT(*) FILTER (WHERE tmax NOT BETWEEN -60 AND 60 OR tmin NOT BETWEEN -60 AND 60)   AS fuera_de_rango,
     COUNT(*) - COUNT(DISTINCT (fecha, estacion))                                         AS filas_duplicadas
 FROM lecturas;
-
---Lo ejecuto con python -c "import duckdb; con = duckdb.connect(); con.execute('SET VARIABLE archivo = ?', ['data/sample/observaciones20261130.txt']); con.execute(open('queries/00_lecturas.sql', encoding='utf-8').read()); con.sql(open('queries/01_calidad_datos.sql', encoding='utf-8').read()).show(max_width=250)"
-
