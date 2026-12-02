@@ -7,7 +7,7 @@ Análisis de un año de temperaturas máximas y mínimas diarias de las estacion
 - **DuckDB como motor embebido:** corre en memoria (`:memory:`); no se crea ningún archivo de base de datos.
 - **Consulta directa sobre el archivo:** una vista de SQL lee el archivo del SMN (texto de ancho fijo) con `read_csv`, sin importarlo.
 - **Limpieza de nulos y calidad de datos** con SQL.
-- **Consultas analíticas:** promedios mensuales, máximos por estación, conteos con filtros (`FILTER`, `HAVING`) y funciones de ventana.
+- **Consultas analíticas:** promedios mensuales, extremos por estación, conteos con filtros (`FILTER`, `HAVING`) y funciones de ventana.
 
 ## Fuente de los datos
 
@@ -29,7 +29,7 @@ analisis-clima-duckdb/
 │   ├── 03_promedio_mensual.sql              # Promedio mensual de temperaturas
 │   ├── 04_maximo_historico_por_estacion.sql # Extremos por estación y su fecha
 │   ├── 05_dias_calurosos.sql                # Días con 35 °C o más por estación
-│   └── 06_rafaela_vs_pais.sql               # Rafaela contra el resto, mes a mes
+│   └── 06_rafaela_vs_pais.sql               # Extremos de Rafaela contra los del país, mes a mes
 ├── data/
 │   ├── raw/                   # Acá va el archivo anual (ignorado por Git)
 │   └── sample/                # Muestra de un día
@@ -40,7 +40,7 @@ analisis-clima-duckdb/
 
 ## Instalación
 
-Requiere Python 3.9 o superior. En PowerShell, desde la carpeta del proyecto:
+Requiere Python 3 y pip. En PowerShell, desde la carpeta del proyecto:
 
 ```powershell
 python -m venv .venv
@@ -104,7 +104,7 @@ El archivo del SMN no es un CSV: es **texto de columnas de ancho fijo**, en codi
 | `03_promedio_mensual.sql` | Promedio mensual de `TMAX`, `TMIN` y temperatura media |
 | `04_maximo_historico_por_estacion.sql` | Máxima y mínima del período por estación, con su fecha (funciones de ventana) |
 | `05_dias_calurosos.sql` | Cantidad y porcentaje de días con `TMAX` ≥ 35 °C por estación (`FILTER` y `HAVING`) |
-| `06_rafaela_vs_pais.sql` | Promedios mensuales de Rafaela contra el resto de las estaciones |
+| `06_rafaela_vs_pais.sql` | Máxima y mínima mensuales de Rafaela, contra la máxima más alta y la mínima más baja del país en el mes, con la estación que la registró |
 
 ## Resultados (archivo anual: 1/12/2025 al 30/11/2026)
 
@@ -143,7 +143,7 @@ El archivo del SMN no es un CSV: es **texto de columnas de ancho fijo**, en codi
 | Las Lomitas | 44,0 °C | 2026-09-28 |
 | Santiago del Estero Aero | 43,7 °C | 2026-11-13 |
 | La Rioja Aero | 43,0 °C | 2026-11-13 |
-| Orán Aero | 42,9 °C | 2026-11-12 |
+| Oran Aero | 42,9 °C | 2026-11-12 |
 
 ### Días con 35 °C o más (primeras 5 estaciones)
 
@@ -151,26 +151,47 @@ El archivo del SMN no es un CSV: es **texto de columnas de ancho fijo**, en codi
 |---|---|---|---|
 | Rivadavia | 121 | 365 | 33,2 |
 | Las Lomitas | 94 | 365 | 25,8 |
-| Orán Aero | 68 | 365 | 18,6 |
+| Oran Aero | 68 | 365 | 18,6 |
 | Tartagal Aero | 65 | 363 | 17,9 |
 | Santiago del Estero Aero | 62 | 365 | 17,0 |
 
-### Rafaela contra el resto de las estaciones
+### Rafaela contra los extremos del país
 
-| Mes | Rafaela `TMAX` | Resto `TMAX` | Dif. | Rafaela `TMIN` | Resto `TMIN` | Dif. |
-|---|---|---|---|---|---|---|
-| 2025-12 | 30,9 | 28,2 | +2,8 | 18,1 | 15,2 | +2,9 |
-| 2026-01 | 31,6 | 28,8 | +2,8 | 18,3 | 15,7 | +2,7 |
-| 2026-02 | 30,4 | 27,9 | +2,5 | 18,4 | 15,3 | +3,1 |
-| 2026-03 | 28,4 | 25,5 | +2,9 | 16,9 | 14,0 | +2,9 |
-| 2026-04 | 23,7 | 21,1 | +2,6 | 14,0 | 10,4 | +3,6 |
-| 2026-05 | 19,9 | 16,5 | +3,4 | 6,9 | 4,6 | +2,2 |
-| 2026-06 | 17,9 | 14,3 | +3,6 | 7,0 | 4,3 | +2,6 |
-| 2026-07 | 18,5 | 14,2 | +4,4 | 8,5 | 4,0 | +4,5 |
-| 2026-08 | 17,4 | 15,3 | +2,1 | 8,3 | 4,6 | +3,8 |
-| 2026-09 | 22,5 | 18,6 | +3,8 | 9,6 | 5,8 | +3,8 |
-| 2026-10 | 22,4 | 19,6 | +2,8 | 11,8 | 9,5 | +2,3 |
-| 2026-11 | 29,0 | 25,8 | +3,2 | 15,5 | 13,2 | +2,4 |
+Cada mes se compara la máxima más alta de Rafaela con la máxima más alta registrada por cualquier estación del país (y lo mismo con las mínimas). "País" incluye a todas las estaciones.
+
+**Máximas del mes (°C)**
+
+| Mes | Rafaela | País | Estación del país |
+|---|---|---|---|
+| 2025-12 | 36,0 | 42,8 | Santiago del Estero Aero |
+| 2026-01 | 37,0 | 42,5 | Rivadavia |
+| 2026-02 | 37,5 | 44,5 | Rivadavia |
+| 2026-03 | 35,5 | 40,5 | Presidencia Roque Saenz Peña Aero |
+| 2026-04 | 34,2 | 39,5 | Rivadavia |
+| 2026-05 | 31,0 | 37,0 | Tinogasta |
+| 2026-06 | 25,5 | 31,5 | Rivadavia |
+| 2026-07 | 30,5 | 39,0 | Tucuman Aero |
+| 2026-08 | 26,0 | 37,5 | Rivadavia |
+| 2026-09 | 31,5 | 44,5 | Rivadavia |
+| 2026-10 | 31,5 | 41,8 | Las Lomitas |
+| 2026-11 | 35,0 | 45,5 | Rivadavia |
+
+**Mínimas del mes (°C)**
+
+| Mes | Rafaela | País | Estación del país |
+|---|---|---|---|
+| 2025-12 | 13,6 | −12,3 | Base Belgrano II |
+| 2026-01 | 11,6 | −9,2 | Base Belgrano II |
+| 2026-02 | 13,0 | −15,8 | Base Belgrano II |
+| 2026-03 | 8,5 | −23,6 | Base Belgrano II |
+| 2026-04 | 2,7 | −25,6 | Base Belgrano II |
+| 2026-05 | 1,0 | −32,9 | Base Belgrano II |
+| 2026-06 | 0,0 | −29,0 | Base Belgrano II |
+| 2026-07 | −2,1 | −38,1 | Base Belgrano II |
+| 2026-08 | 0,3 | −41,3 | Base Belgrano II |
+| 2026-09 | 2,5 | −43,2 | Base Belgrano II |
+| 2026-10 | 5,5 | −31,3 | Base Belgrano II |
+| 2026-11 | 7,0 | −19,2 | Base Belgrano II |
 
 ### Tiempos de respuesta
 
@@ -182,7 +203,7 @@ Cada consulta lee el archivo completo (la vista no copia datos), así que el tie
 | `03_promedio_mensual` | 12 | 148 ms |
 | `04_maximo_historico_por_estacion` | 118 | 168 ms |
 | `05_dias_calurosos` | 100 | 139 ms |
-| `06_rafaela_vs_pais` | 12 | 141 ms |
+| `06_rafaela_vs_pais` | 12 | COMPLETAR ms |
 
 Con un archivo de este tamaño los tiempos son de milisegundos, y no es una comparación contra otras herramientas. La ventaja de consultar directamente el archivo se nota más con volúmenes grandes.
 
@@ -190,15 +211,16 @@ Con un archivo de este tamaño los tiempos son de milisegundos, y no es una comp
 
 - **Calor extremo entre el 12 y el 13 de noviembre de 2026** en el norte y centro del país: 7 de las 10 estaciones con las máximas más altas registraron su récord del período en esos dos días.
 - **El día 7 de julio de 2026** fue el más frío del período en 8 de esas mismas 10 estaciones.
-- **Rivadavia** tuvo 35 °C o más durante un tercio del año.
-- **Rafaela** fue más cálida que el resto de las estaciones en todos los meses del período; la diferencia fue mayor en julio.
+- **Rivadavia** tuvo 35 °C o más durante un tercio del año, y fue la estación con la máxima más alta del país en 6 de los 12 meses.
+- **Rafaela** llegó a su máxima del período en febrero (37,5 °C). Su mes más frío fue julio, el único con una mínima bajo cero (−2,1 °C). Cada mes, su máxima quedó entre 5,0 °C (marzo) y 13,0 °C (septiembre) por debajo de la más alta del país.
+- **La mínima más baja del país fue siempre la de la Base Belgrano II** (Antártida), los 12 meses, con un piso de −43,2 °C en septiembre.
 - Faltan muchos más datos de `TMAX` (2.163 filas) que de `TMIN` (591 filas). Formosa Aero, por ejemplo, tiene dato de `TMAX` en solo 262 de 365 días.
 
 ## Limitaciones
 
 - **Solo cubre un año**, por lo que "máximo del período" no es un récord histórico.
 - **Los promedios son simples entre estaciones**, sin ponderar por zona: mezclan estaciones de la Antártida, Patagonia y el norte. Sirven como indicador general, no como "temperatura de Argentina".
-- **La comparación de Rafaela es contra todo el país**, no contra estaciones vecinas. Que resulte más cálida se explica en buena parte por su ubicación frente a las estaciones del sur.
+- **La comparación de Rafaela es contra los extremos de todo el país**, no contra estaciones vecinas. La mínima del país siempre corresponde a una base antártica, así que no es una referencia comparable con una ciudad del centro del país; la comparación de máximas es más informativa.
 - **El umbral de 35 °C es arbitrario** y no es la definición oficial de ola de calor del SMN.
 - **El formato del archivo es específico:** columnas de ancho fijo y Latin-1. Si el SMN lo cambia, hay que ajustar `00_lecturas.sql`.
 - **Sintaxis propia de DuckDB:** `read_csv`, `getvariable`, `FILTER` y `QUALIFY`. En otro motor habría que adaptarla.

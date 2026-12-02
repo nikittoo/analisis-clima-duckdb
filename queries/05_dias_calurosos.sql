@@ -4,7 +4,7 @@ SELECT
     estacion,
     COUNT(*) FILTER (WHERE tmax >= 35)                                      AS dias_35_o_mas,
     COUNT(tmax)                                                             AS dias_con_dato,
-    ROUND(100.0 * COUNT(*) FILTER (WHERE tmax >= 35) / COUNT(tmax), 1)      AS porcentaje_de_dias
+    ROUND(100.0 * COUNT(*) FILTER (WHERE tmax >= 35) / COUNT(tmax), 2)      AS porcentaje_dias
 FROM lecturas_limpias
 GROUP BY estacion
 HAVING COUNT(*) FILTER (WHERE tmax >= 35) > 0

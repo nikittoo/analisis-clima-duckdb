@@ -17,8 +17,8 @@ CONSULTAS = [
     ("01_calidad_datos", "Calidad de los datos crudos", None),
     ("03_promedio_mensual", "Promedio mensual de temperaturas", None),
     ("04_maximo_historico_por_estacion", "Extremos por estacion (10 mas calurosas)", 10),
-    ("05_dias_calurosos", "Dias con 35 C o mas (top 10)", 10),
-    ("06_rafaela_vs_pais", "Rafaela contra el resto del pais", None),
+    ("05_dias_calurosos", "Dias con 35 grados o mas (top 10)", 10),
+    ("06_rafaela_vs_pais", "Rafaela contra los extremos del pais", None),
 ]
 
 

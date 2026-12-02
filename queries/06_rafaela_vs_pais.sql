@@ -1,22 +1,47 @@
--- Rafaela contra el resto de las estaciones, mes a mes.
--- Para analizar otra ciudad, cambiar el nombre de la estacion en las 4 apariciones.
-WITH mensual AS (
+-- Extremos de Rafaela contra los extremos del pais, mes a mes.
+-- "Pais" = la maxima mas alta y la minima mas baja entre TODAS las estaciones del mes.
+-- Si hay empate, se informa el dia mas reciente y, luego, la estacion por orden alfabetico.
+-- Para analizar otra ciudad, cambiar el nombre de la estacion en el ultimo bloque.
+WITH ranking AS (
     SELECT
-        strftime(fecha, '%Y-%m')                              AS mes,
-        AVG(tmax) FILTER (WHERE estacion =  'RAFAELA AERO')   AS rafaela_tmax,
-        AVG(tmax) FILTER (WHERE estacion <> 'RAFAELA AERO')   AS resto_tmax,
-        AVG(tmin) FILTER (WHERE estacion =  'RAFAELA AERO')   AS rafaela_tmin,
-        AVG(tmin) FILTER (WHERE estacion <> 'RAFAELA AERO')   AS resto_tmin
+        strftime(fecha, '%Y-%m') AS mes,
+        fecha,
+        estacion,
+        tmax,
+        tmin,
+        ROW_NUMBER() OVER (PARTITION BY strftime(fecha, '%Y-%m')
+                           ORDER BY tmax DESC NULLS LAST, fecha DESC, estacion) AS pos_max,
+        ROW_NUMBER() OVER (PARTITION BY strftime(fecha, '%Y-%m')
+                           ORDER BY tmin ASC NULLS LAST, fecha DESC, estacion)  AS pos_min
     FROM lecturas_limpias
+),
+pais AS (
+    SELECT
+        mes,
+        MAX(tmax)     FILTER (WHERE pos_max = 1)  AS pais_tmax_maxima,
+        MAX(estacion) FILTER (WHERE pos_max = 1)  AS estacion_tmax_maxima,
+        MIN(tmin)     FILTER (WHERE pos_min = 1)  AS pais_tmin_minima,
+        MAX(estacion) FILTER (WHERE pos_min = 1)  AS estacion_tmin_minima
+    FROM ranking
+    GROUP BY mes
+),
+rafaela AS (
+    SELECT
+        strftime(fecha, '%Y-%m')  AS mes,
+        MAX(tmax)                 AS rafaela_tmax_maxima,
+        MIN(tmin)                 AS rafaela_tmin_minima
+    FROM lecturas_limpias
+    WHERE estacion = 'RAFAELA AERO'
     GROUP BY mes
 )
 SELECT
-    mes,
-    ROUND(rafaela_tmax, 1)                AS rafaela_tmax,
-    ROUND(resto_tmax, 1)                  AS resto_tmax,
-    ROUND(rafaela_tmax - resto_tmax, 1)   AS dif_tmax,
-    ROUND(rafaela_tmin, 1)                AS rafaela_tmin,
-    ROUND(resto_tmin, 1)                  AS resto_tmin,
-    ROUND(rafaela_tmin - resto_tmin, 1)   AS dif_tmin
-FROM mensual
-ORDER BY mes;
+    p.mes,
+    r.rafaela_tmax_maxima,
+    p.pais_tmax_maxima,
+    p.estacion_tmax_maxima,
+    r.rafaela_tmin_minima,
+    p.pais_tmin_minima,
+    p.estacion_tmin_minima
+FROM pais p
+LEFT JOIN rafaela r USING (mes)
+ORDER BY p.mes;
