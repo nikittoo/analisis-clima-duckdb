@@ -211,7 +211,7 @@ Con un archivo de este tamaño los tiempos son de milisegundos, y no es una comp
 
 - **Calor extremo entre el 12 y el 13 de noviembre de 2026** en el norte y centro del país: 7 de las 10 estaciones con las máximas más altas registraron su récord del período en esos dos días.
 - **El día 7 de julio de 2026** fue el más frío del período en 8 de esas mismas 10 estaciones.
-- **Rivadavia** tuvo 35 °C o más durante un tercio del año, y fue la estación con la máxima más alta del país en 6 de los 12 meses.
+- **Rivadavia** tuvo 35 °C o más durante un tercio del año, y fue la estación con la máxima más alta del país en 7 de los 12 meses.
 - **Rafaela** llegó a su máxima del período en febrero (37,5 °C). Su mes más frío fue julio, el único con una mínima bajo cero (−2,1 °C). Cada mes, su máxima quedó entre 5,0 °C (marzo) y 13,0 °C (septiembre) por debajo de la más alta del país.
 - **La mínima más baja del país fue siempre la de la Base Belgrano II** (Antártida), los 12 meses, con un piso de −43,2 °C en septiembre.
 - Faltan muchos más datos de `TMAX` (2.163 filas) que de `TMIN` (591 filas). Formosa Aero, por ejemplo, tiene dato de `TMAX` en solo 262 de 365 días.

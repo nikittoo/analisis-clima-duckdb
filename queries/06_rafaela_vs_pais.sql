@@ -1,6 +1,5 @@
 -- Extremos de Rafaela contra los extremos del pais, mes a mes.
 -- "Pais" = la maxima mas alta y la minima mas baja entre TODAS las estaciones del mes.
--- Si hay empate, se informa el dia mas reciente y, luego, la estacion por orden alfabetico.
 -- Para analizar otra ciudad, cambiar el nombre de la estacion en el ultimo bloque.
 WITH ranking AS (
     SELECT
