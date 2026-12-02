@@ -199,11 +199,11 @@ Cada consulta lee el archivo completo (la vista no copia datos), así que el tie
 
 | Consulta | Filas devueltas | Tiempo |
 |---|---|---|
-| `01_calidad_datos` | 1 | 68 ms |
-| `03_promedio_mensual` | 12 | 148 ms |
-| `04_maximo_historico_por_estacion` | 118 | 168 ms |
-| `05_dias_calurosos` | 100 | 139 ms |
-| `06_rafaela_vs_pais` | 12 | COMPLETAR ms |
+| `01_calidad_datos` | 1 | 69.5 ms |
+| `03_promedio_mensual` | 12 | 142.9 ms |
+| `04_maximo_historico_por_estacion` | 118 | 169.6 ms |
+| `05_dias_calurosos` | 100 | 185.1 ms |
+| `06_rafaela_vs_pais` | 12 | 180.8 ms |
 
 Con un archivo de este tamaño los tiempos son de milisegundos, y no es una comparación contra otras herramientas. La ventaja de consultar directamente el archivo se nota más con volúmenes grandes.
 
